@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 function Dashboard(){
@@ -8,10 +8,20 @@ function Dashboard(){
         setUserdata(location.state);
         console.log(userdata)
     }
+    useEffect(()=>{
+        setUserdata(location.state)
+        console.log(userdata)
+    },)
+    const [val,setVal]=useState(0)
+
+    const checkendpoint = async()=>{
+        const response = await API.get("/api/get")
+        console.log(response.data);
+    }
     return(
         <div>
             dashboard
-            <button onClick={displaydata}>BUTTON</button>
+            <button onClick={()=>setVal(val+1)}>BUTTON</button>
 
         </div>
     )
