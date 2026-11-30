@@ -11,6 +11,13 @@ app.get("/api/get", (reg,res)=>{
         message: "ok success"
     })
 })
+const connectDB = require("./config/db")
+const dotenv = require("dotenv")
+dotenv.config()
+connectDB()
+
+const UserRoutes = require("./routes/userRoutes")
+app.use("/api/users",UserRoutes)
 
 app.listen(5001,()=>{
     console.log("server running at 5001")

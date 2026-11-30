@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login(){
-    const Navigate=useNavigate();
-    const location=useLocation();
-    const regdata=location.state
+    const navigate=useNavigate();
     const[formdata,setformdata]=useState({
     username:"",
-    password:""
+    password:"",
+    email:""
   })
 
   function handle(e){
@@ -17,18 +17,23 @@ function Login(){
     });
   }
 
-  function print(e){
+  async function print(e) {
     e.preventDefault();
-    console.log("form",formdata)
-    console.log("reg",regdata)
-    if(formdata.username===regdata.name && formdata.password === regdata.password){
-      alert("ok")
-      Navigate("/dashboard",{
-        state:formdata
-      })
-    }
-    else{
-      alert("invalid details")
+    try {
+      const response = await API.post("/api/users/login", {
+        name: formdata.username,
+        email: formdata.email,
+        password: formdata.password
+      });
+      if (response.data.success === true) {
+        alert("Login successful");
+        navigate("/dashboard", {
+          state: response.data.data
+        });
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || "Login failed");
+      console.log(error.response?.data);
     }
   }
 
@@ -38,6 +43,7 @@ function Login(){
         <h1 className="font-bold text-3xl py-4">LOGIN</h1>
         
         <input type="text" placeholder="Enter the name: " required value={formdata.username} name="username" onChange={handle} className="w-72 px-4 py-3 bg-white/20 backdrop-blur-md border border-white/40 rounded-3xl shadow-lg text-[#5B4636] placeholder-[#8B7565] "/><br></br>
+        <input type="email" placeholder="Enter the email: " required value={formdata.email} name="email" onChange={handle} className="w-72 px-4 py-3 bg-white/20 backdrop-blur-md border border-white/40 rounded-3xl shadow-lg text-[#5B4636] placeholder-[#8B7565] "/><br></br>
         
         <input type="password" placeholder="Enter the pass: " required value={formdata.password} name="password" onChange={handle} className="w-72 px-4 py-3 bg-white/20 backdrop-blur-md border border-white/40 rounded-3xl shadow-lg text-[#5B4636] placeholder-[#8B7565] "/><br></br>
         <button type="submit" className="w-25 py-3 bg-white/30 backdrop-blur-md border border-white/50 rounded-3xl text-[#5B4636] font-semibold shadow-lg">SUBMIT</button>
