@@ -2,7 +2,7 @@ const User = require("../model/user")
 const bcrypt =require("bcrypt")
 const registerUser = async(req, res) =>{
     try{
-        const { username, email, password} = req.body
+        const { name, email, password , age} = req.body
 
         //if( !username || !email || !password){
             //return res.status(400).json({
@@ -25,9 +25,10 @@ const registerUser = async(req, res) =>{
 
 
         const data = new User({
-            username,
+            name,
             email,
-            password:hp
+            password:hp,
+            age
         })
 
         await data.save()
@@ -86,10 +87,27 @@ const loginUser = async(req,res) =>{
         })
     } catch(error){
         res.status(500).json({
-              success:false,
+            success:false,
             message: error
         })
     }
 }
 
-module.exports = {registerUser, loginUser}
+const getUser = async(req,res) =>{
+    try{
+        const user = await User.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"data fetched successfully",
+            data:user
+
+        })
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message: "failed to fetch"
+        })
+    }
+}
+
+module.exports = {registerUser, loginUser, getUser}
