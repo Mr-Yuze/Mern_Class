@@ -1,29 +1,34 @@
 const User = require("../model/user")
+const bcrypt =require("bcrypt")
 const registerUser = async(req, res) =>{
     try{
-        const { name, email, password, age} = req.body
-        if(!name || !email || !password || !age){
-            return res.status(400).json({
-                success : false,
-                message : "All file must required",
-                
-            });
-        }
+        const { username, email, password} = req.body
 
-        const data = new User({
-            name,
-            email,
-            password,
-            age
-        })
+        //if( !username || !email || !password){
+            //return res.status(400).json({
+                //success:false,
+                //message:"feilds are missing",
+                
+            //})
+        //}
         const existinguser = await User.findOne({email})
+        console.log(existinguser)
         if(existinguser){
             return res.status(409).json({
-                success : false,
-                message : "user already exists",
-                exists : true
+                success:false,
+                message:"user already exists",
+                data: email
+                
             })
         }
+        const hp = await bcrypt.hash(password,10)
+
+
+        const data = new User({
+            username,
+            email,
+            password:hp
+        })
 
         await data.save()
         res.status(200).json({
@@ -33,6 +38,18 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+        if(error.message==="validationerror"){
+            res.status(400).json({
+                success:false,
+                message:error.message
+            })
+        }
+        if(error.code===11000){
+            res.status(409).json({
+                success:false,
+                message:"email alr exists"
+            })
+        }
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
@@ -40,5 +57,39 @@ const registerUser = async(req, res) =>{
         })
     }
 }
+const loginUser = async(req,res) =>{
+    try{
+        const{email,password} = req.body;
+        const user = await User.findOne({email})
+        if(!user){
+            return res.status(400).json({
+                success: false,
+                message: "no user id found"
+            })
+        }
+        const vp = await bcrypt.compare(
+            password,user.password
+        )
+        if(!vp){
+            return res.status(400).json({
+                sucess: false,
+                message:"no user id found"
+            })
+        }
+        res.status(200).json({
+                success: true,
+        message: "login success",
+        user: {
+            username: user.name,
+            email: user.email
+        }
+        })
+    } catch(error){
+        res.status(500).json({
+              success:false,
+            message: error
+        })
+    }
+}
 
-module.exports = {registerUser}
+module.exports = {registerUser, loginUser}

@@ -28,7 +28,7 @@ function Login(){
       if (response.data.success === true) {
         alert("Login successful");
         navigate("/dashboard", {
-          state: response.data.data
+          state: response.data.user
         });
       }
     } catch (error) {

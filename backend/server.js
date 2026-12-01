@@ -6,7 +6,7 @@ app.use(cors())
 app.use(express.json())
 
 app.get("/api/get", (reg,res)=>{
-    res.status(200).json({
+    res.json({
         success: true,
         message: "ok success"
     })
