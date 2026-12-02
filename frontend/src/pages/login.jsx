@@ -26,6 +26,7 @@ function Login(){
         password: formdata.password
       });
       if (response.data.success === true) {
+        localStorage.setItem("token",response.data.token)
         alert("Login successful");
         navigate("/dashboard", {
           state: response.data.user

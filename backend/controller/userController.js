@@ -82,11 +82,11 @@ const loginUser = async(req,res) =>{
         }
 
         const token = jwt.sign({
-            id:user_id,
+            id:user._id,
             role:"user"
         },
         process.env.JWT_SECRET,{
-            expiresIn:process.env.JWT_SECRET
+            expiresIn:"1d"
         }
     )
 
