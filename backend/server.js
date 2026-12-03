@@ -17,8 +17,11 @@ dotenv.config()
 connectDB()
 
 const UserRoutes = require("./routes/userRoutes")
+const AuthRoutes = require("./routes/authRoutes")
+const errorhandling = require("./middleware/errorhandlingmiddleware")
 app.use("/api/users",UserRoutes)
-
+app.use("/api/auth",AuthRoutes)
+app.use(errorhandling)
 app.listen(5001,()=>{
     console.log("server running at 5001")
     console.log("success")
