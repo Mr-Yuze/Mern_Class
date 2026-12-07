@@ -22,6 +22,8 @@ const allowedorigins=[
 const UserRoutes = require("./routes/userRoutes")
 const AuthRoutes = require("./routes/authRoutes")
 const errorhandling = require("./middleware/errorhandlingmiddleware")
+const ratelimit = require("./middleware/ratelimitmiddleware")
+const { use } = require("react")
 const corsOption={
     origin:function(origin,callback){
         if(!origin){
@@ -34,17 +36,19 @@ const corsOption={
             callback(new Error("not allowed by CORS"))
         }
     },
-    methods : ["GET","POST","PUT","DELETE","PATCH"],
-    allowedHeaders : ["content_type","Authorization"]
+    methods : ["GET","POST","PUT","DELETE","PATCH","OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
     
 }
+
 app.use(cors(corsOption))
 app.use(express.json())
-app.use("/api/users",UserRoutes)
-app.use("/api/auth",AuthRoutes)
+app.use(ratelimit)
+app.use("/api/users",ratelimit,UserRoutes)
+app.use("/api/auth",ratelimit,AuthRoutes)
 app.use(errorhandling)
 app.listen(5001,()=>{
     console.log("server running at 5001")
     console.log("success")
 
-})
+})  
