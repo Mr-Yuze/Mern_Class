@@ -1,3 +1,5 @@
+const dns = require("dns");
+dns.setServers(["10.175.90.80"]);
 const express = require("express")
 const cors = require("cors")
 
@@ -16,14 +18,13 @@ dotenv.config()
 connectDB()
 
 const allowedorigins=[
-    "http://localhost:5173"
+    "http://localhost:5173","https://mern-class-sigma.vercel.app"
 ]
 
 const UserRoutes = require("./routes/userRoutes")
 const AuthRoutes = require("./routes/authRoutes")
 const errorhandling = require("./middleware/errorhandlingmiddleware")
 const ratelimit = require("./middleware/ratelimitmiddleware")
-const { use } = require("react")
 const corsOption={
     origin:function(origin,callback){
         if(!origin){
