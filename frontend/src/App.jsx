@@ -10,7 +10,7 @@ import Settings from "./pages/settings";
 import Register from "./pages/register";
 import Admin from "./pages/admin/adminlayout";
 import Adashboard from "./pages/admin/Adashboard";
-import Userdetails from "./pages/admin/userdetails";
+import Details from "./pages/admin/userdetails";
 
 
 function App(){
@@ -29,7 +29,7 @@ function App(){
       <Route path= "/admin" element={<Admin/>}>
         <Route path="Adashboard" element={<Adashboard/>}/>
         <Route path="settings" element={<Settings/>}/>
-        <Route path="userdetails" element={<Userdetails/>}/>
+        <Route path="userdetails" element={<Details/>}/>
       </Route>
     </Routes>
     </BrowserRouter>

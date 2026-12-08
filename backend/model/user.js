@@ -1,4 +1,5 @@
 const mongoose = require("mongoose")
+const { Profiler } = require("react")
 const userSchema = new mongoose.Schema({
     name:{
         require:true,
@@ -28,6 +29,10 @@ const userSchema = new mongoose.Schema({
     role:{
         type: String,
         default : "user"
+    },
+    profilePhotoKey:{
+        type: String,
+        default: null
     }
 })
 
