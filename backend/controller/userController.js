@@ -1,4 +1,3 @@
-const { Await } = require("react-router-dom")
 const User = require("../model/user")
 const { PutObjectCommand } = require("@aws-sdk/client-s3");
 const { GetObjectCommand } = require("@aws-sdk/client-s3");
@@ -88,7 +87,7 @@ const updateuserprofile = async(req,res,next)=>{
     }
 }
 
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req,res,next) => {
   try {
     // Check whether an image was uploaded
     if (!req.file) {
