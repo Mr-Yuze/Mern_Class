@@ -42,14 +42,14 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
-        if(error.message==="validationerror"){
-            res.status(400).json({
+        if(error.name==="ValidationError"){
+            return res.status(400).json({
                 success:false,
                 message:error.message
             })
         }
         if(error.code===11000){
-            res.status(409).json({
+            return res.status(409).json({
                 success:false,
                 message:"email alr exists"
             })
@@ -61,7 +61,7 @@ const registerUser = async(req, res) =>{
         })
     }
 }
-const loginUser = async(req,res) =>{
+const loginUser = async(req,res,next) =>{
     try{
         const{email,password} = req.body;
         const user = await User.findOne({email})
