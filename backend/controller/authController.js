@@ -42,6 +42,7 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+        console.error("REGISTER ERROR:", error);
         if(error.name==="ValidationError"){
             return res.status(400).json({
                 success:false,
@@ -57,7 +58,7 @@ const registerUser = async(req, res) =>{
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
-            data: error
+            data: error.message
         })
     }
 }
