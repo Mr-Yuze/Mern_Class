@@ -1,55 +1,57 @@
-const dns = require("dns");
-dns.setServers(["10.175.90.80"]);
-const express = require("express")
-const cors = require("cors")
+const express = require("express");
+const cors = require("cors");
 
-const app = express()
+const connectDB = require("./config/db");
+const dotenv = require("dotenv");
+dotenv.config();
 
+const userRoutes = require("./routes/userRoutes");
+const authRoutes = require("./routes/authRoutes");
+const errorhandling = require("./middleware/errorhandlingmiddleware");
+const ratelimit = require("./middleware/ratelimitmiddleware");
 
-app.get("/api/get", (reg,res)=>{
-    res.json({
-        success: true,
-        message: "ok success"
-    })
-})
-const connectDB = require("./config/db")
-const dotenv = require("dotenv")
-dotenv.config()
-connectDB()
+const app = express();
 
-const allowedorigins=[
-    "http://localhost:5173","https://mern-class-sigma.vercel.app"
-]
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://mern-class-sigma.vercel.app"
+];
 
-const UserRoutes = require("./routes/userRoutes")
-const AuthRoutes = require("./routes/authRoutes")
-const errorhandling = require("./middleware/errorhandlingmiddleware")
-const ratelimit = require("./middleware/ratelimitmiddleware")
-const corsOption={
-    origin:function(origin,callback){
-        if(!origin){
-            return callback(null,true)
-        } 
-        if(allowedorigins.includes(origin)){
-            callback(null,true)
+const corsOptions = {
+    origin: function(origin, callback) {
+        if (!origin) {
+            return callback(null, true);
+        }
 
-        }else{
-            callback(new Error("not allowed by CORS"))
+        if (allowedorigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
         }
     },
-    methods : ["GET","POST","PUT","DELETE","PATCH","OPTIONS"],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     allowedHeaders: ["Content-Type", "Authorization"]
-    
-}
+};
 
-app.use(cors(corsOption))
-app.use(express.json())
-app.use(ratelimit)
-app.use("/api/users",ratelimit,UserRoutes)
-app.use("/api/auth",ratelimit,AuthRoutes)
-app.use(errorhandling)
-app.listen(5001,()=>{
-    console.log("server running at 5001")
-    console.log("success")
+app.use(cors(corsOptions));
+app.use(express.json());
 
-})  
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.log("Database connection failed:", error.message);
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed"
+        });
+    }
+});
+
+app.use("/api/auth", ratelimit, authRoutes);
+app.use("/api/users", ratelimit, userRoutes);
+
+app.use(errorhandling);
+
+module.exports = app;
