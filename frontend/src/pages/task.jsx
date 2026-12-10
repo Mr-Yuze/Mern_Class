@@ -248,6 +248,9 @@ function Task() {
                     </div>
                 </header>
 
+                {error && <div className="task-alert task-alert-error">{error}</div>}
+                {successMsg && <div className="task-alert task-alert-success">{successMsg}</div>}
+
                 <div className="task-grid">
                     <section className="task-card">
                         <h2 className="task-section-title">
@@ -255,8 +258,6 @@ function Task() {
                         </h2>
 
                         <form className="task-form" onSubmit={handleSubmit}>
-                            {error && <div className="task-alert task-alert-error">{error}</div>}
-                            {successMsg && <div className="task-alert task-alert-success">{successMsg}</div>}
 
                             <div className="task-field">
                                 <label className="task-label" htmlFor="task-title">

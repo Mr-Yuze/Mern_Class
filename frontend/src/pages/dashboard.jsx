@@ -26,7 +26,7 @@ function Dashboard() {
                     </Link>
                 </header>
 
-                <div className="p-7 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg flex items-center justify-between gap-4">
+                <div className="hidden p-7 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg items-center justify-between gap-4">
                     <div>
                         <h2 className="text-lg font-semibold">Quick Counter</h2>
                         <p className="text-sm text-[#7C6453]">Current value: {val}</p>
