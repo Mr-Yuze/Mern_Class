@@ -19,7 +19,8 @@ function Register() {
                   navigate("/")
             }
       }catch(error){
-            console.log(error.response.data)
+            console.log(error.response?.data || error.message)
+            alert(error.response?.data?.message || error.message || "Registration failed")
       }
      } 
     return ( 

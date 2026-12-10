@@ -15,6 +15,9 @@ const app = express();
 
 const allowedorigins = [
     "http://localhost:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:4173",
     "https://mern-class-sigma.vercel.app"
 ];
 
@@ -24,7 +27,10 @@ const corsOptions = {
             return callback(null, true);
         }
 
-        if (allowedorigins.includes(origin)) {
+        if (
+            allowedorigins.includes(origin) ||
+            /^https:\/\/mern-class-[a-z0-9-]+\.vercel\.app$/.test(origin)
+        ) {
             callback(null, true);
         } else {
             callback(new Error("Not allowed by CORS"));
