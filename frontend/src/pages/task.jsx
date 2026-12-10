@@ -242,7 +242,18 @@ function Task() {
                         <p className="task-subtitle">Create, filter, update, and complete your tasks.</p>
                     </div>
                     <div className="task-header-stats">
-                        <span className="task-count-badge">All: {counts.all}</span>
+                        <Link to="/Dashboard" className="task-nav-pill">
+                            Dashboard
+                        </Link>
+                        <Link to="/Task" className="task-nav-pill active">
+                            Tasks ({counts.all})
+                        </Link>
+                        <Link to="/Team" className="task-nav-pill">
+                            Teams
+                        </Link>
+                        <Link to="/Project" className="task-nav-pill">
+                            Projects
+                        </Link>
                         <span className="task-count-badge">Pending: {counts.pending}</span>
                         <span className="task-count-badge">Completed: {counts.completed}</span>
                     </div>

@@ -1,0 +1,504 @@
+.project-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5e6d3 0%, #f2cdbb 50%, #e8b6a1 100%);
+    color: #5b4636;
+    padding: 2.5rem 1.5rem;
+}
+
+.project-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.project-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.75rem;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 30px rgba(91, 70, 54, 0.08);
+}
+
+.project-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.project-subtitle {
+    font-size: 0.925rem;
+    color: #7c6453;
+    margin: 0.25rem 0 0;
+}
+
+.project-header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.project-nav-pill {
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #5b4636;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.project-nav-pill:hover {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.project-nav-pill.active {
+    background: #5b4636;
+    color: #fffaf5;
+    border-color: #5b4636;
+}
+
+.project-alert {
+    padding: 0.8rem 1.15rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+}
+
+.project-alert-error {
+    background: rgba(220, 38, 38, 0.13);
+    border: 1px solid rgba(220, 38, 38, 0.32);
+    color: #8f1d1d;
+}
+
+.project-alert-success {
+    background: rgba(22, 163, 74, 0.14);
+    border: 1px solid rgba(22, 163, 74, 0.32);
+    color: #166534;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+@media (min-width: 900px) {
+    .project-grid {
+        grid-template-columns: 390px 1fr;
+    }
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+    padding: 1.65rem;
+    box-shadow: 0 14px 34px rgba(91, 70, 54, 0.09);
+    box-sizing: border-box;
+}
+
+.project-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+}
+
+.project-list-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(91, 70, 54, 0.1);
+}
+
+.project-list-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.project-list-top-row .project-section-title {
+    margin: 0;
+}
+
+.project-team-filter {
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.55);
+    color: #5b4636;
+    font-size: 0.84rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.project-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.project-filter-tab {
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.38);
+    color: #5b4636;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-filter-tab:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.project-filter-tab.active {
+    background: #5b4636;
+    color: #fffaf5;
+    border-color: #5b4636;
+}
+
+.project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+}
+
+.project-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.project-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5b4636;
+}
+
+.project-input,
+.project-textarea,
+.project-select {
+    width: 100%;
+    padding: 0.72rem 0.95rem;
+    border-radius: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.52);
+    color: #5b4636;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.project-input::placeholder,
+.project-textarea::placeholder {
+    color: #8b7565;
+}
+
+.project-input:focus,
+.project-textarea:focus,
+.project-select:focus {
+    border-color: #9e7459;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.project-textarea {
+    resize: vertical;
+    min-height: 88px;
+}
+
+.project-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.project-form-actions {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+}
+
+.project-submit-btn {
+    flex: 1;
+    padding: 0.82rem 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: #5b4636;
+    color: #fffaf5;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.project-submit-btn:hover:not(:disabled) {
+    background: #473629;
+    transform: translateY(-1px);
+}
+
+.project-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.project-cancel-btn {
+    padding: 0.82rem 1.1rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(91, 70, 54, 0.28);
+    background: rgba(255, 255, 255, 0.45);
+    color: #5b4636;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.project-no-team-box {
+    padding: 1.25rem;
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    text-align: center;
+    color: #6b5444;
+    font-size: 0.92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.project-cta-link {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.9rem;
+    background: #5b4636;
+    color: #fffaf5;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    flex: 1;
+}
+
+.project-item {
+    padding: 1.25rem 1.35rem;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 4px 14px rgba(91, 70, 54, 0.04);
+}
+
+.project-item-completed {
+    opacity: 0.85;
+}
+
+.project-item-editing {
+    border-color: #5b4636;
+}
+
+.project-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.project-item-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #463427;
+    word-break: break-word;
+}
+
+.project-item-completed .project-item-title {
+    text-decoration: line-through;
+    color: #7c6453;
+}
+
+.project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.project-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    text-transform: capitalize;
+}
+
+.priority-low {
+    background: rgba(34, 197, 94, 0.16);
+    color: #166534;
+}
+
+.priority-medium {
+    background: rgba(234, 179, 8, 0.2);
+    color: #854d0e;
+}
+
+.priority-high {
+    background: rgba(239, 68, 68, 0.18);
+    color: #991b1b;
+}
+
+.pstatus-planning {
+    background: rgba(168, 85, 247, 0.14);
+    color: #6b21a8;
+}
+
+.pstatus-active {
+    background: rgba(59, 130, 246, 0.16);
+    color: #1d4ed8;
+}
+
+.pstatus-on-hold {
+    background: rgba(234, 179, 8, 0.18);
+    color: #854d0e;
+}
+
+.pstatus-completed {
+    background: rgba(22, 163, 74, 0.16);
+    color: #166534;
+}
+
+.project-team-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(91, 70, 54, 0.1);
+    font-size: 0.83rem;
+}
+
+.project-team-name {
+    font-weight: 700;
+    color: #463427;
+}
+
+.project-item-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #6b5444;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.project-item-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(91, 70, 54, 0.1);
+}
+
+.project-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    color: #846c5c;
+}
+
+.project-id-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: rgba(91, 70, 54, 0.08);
+    color: #5b4636;
+    padding: 0.18rem 0.5rem;
+    border-radius: 0.45rem;
+}
+
+.project-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.project-action-btn {
+    padding: 0.38rem 0.8rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(91, 70, 54, 0.22);
+    background: rgba(255, 255, 255, 0.7);
+    color: #5b4636;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.project-action-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.project-action-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.project-action-complete {
+    background: rgba(22, 163, 74, 0.14);
+    border-color: rgba(22, 163, 74, 0.3);
+    color: #166534;
+}
+
+.project-action-delete {
+    background: rgba(220, 38, 38, 0.11);
+    border-color: rgba(220, 38, 38, 0.28);
+    color: #991b1b;
+}
+
+.project-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #7c6453;
+    font-size: 0.95rem;
+}

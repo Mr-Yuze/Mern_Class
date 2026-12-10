@@ -43,7 +43,30 @@
 .task-header-stats {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
+}
+
+.task-nav-pill {
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #5b4636;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.task-nav-pill:hover {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.task-nav-pill.active {
+    background: #5b4636;
+    color: #fffaf5;
+    border-color: #5b4636;
 }
 
 .task-count-badge {

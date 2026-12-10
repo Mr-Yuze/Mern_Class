@@ -1,92 +1,122 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import API from "../../components/api";
-import { useState } from "react";
+import "./admin.css";
 
 function Details() {
-  const [userdata, setUserdata] = useState([]);
-  const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
+    const [userdata, setUserdata] = useState([]);
+    const [loading, setLoading] = useState(Boolean(token));
+    const [error, setError] = useState("");
 
-  const getdata = async () => {
-    try {
-      console.log(token);
-      const response = await API.get("/api/users/getusers", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      if (response.data.success === true) {
-        setUserdata(response.data.data);
-      } else {
-        console.log(response.data.message);
-      }
-    } catch (error) {
-      console.error(error.response.data);
-    }
-  };
-  useEffect(() => {
-    getdata();
-  }, []);
-  const handledelete = async (userID) => {
-    try {
-      const response = await API.delete(`/api/user/delete/${userID}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      if (response.data.success === true) {
-        alert("User deleted");
-        getdata();
-      } else {
-        console.log(response.data);
-      }
-    } catch (error) {
-      console.log(error.response.data);
-    }
-  };
-  return (
-    <>
-      {userdata.length > 0 ? (
-        <div className="p-6 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg overflow-x-auto">
-          <h1 className="text-2xl font-bold mb-4">User Details</h1>
-          <table className="w-full bg-white/50 rounded-2xl overflow-hidden border border-white/60">
-            <thead className="border-b border-[#5B4636]/15 bg-white/50">
-              <tr>
-                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">S.no</th>
-                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">user id</th>
-                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">name</th>
-                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">email</th>
-                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">age</th>
-                <th className="p-2.5 text-left">Delete</th>
-              </tr>
-            </thead>
-            <tbody>
-              {userdata.map((user, index) => (
-                <tr key={user._id} className="border-b border-[#5B4636]/10">
-                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{index + 1}</td>
-                  <td className="border-r border-[#5B4636]/10 pl-3 p-2 font-mono text-xs">{user._id}</td>
-                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.name}</td>
-                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.email}</td>
-                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.age}</td>
-                  <td className="p-2">
-                    <button
-                      onClick={() => handledelete(user._id)}
-                      className="px-3 py-1 rounded-xl bg-red-500/15 border border-red-500/30 text-red-900 font-semibold text-xs hover:bg-red-500/25 transition cursor-pointer"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="p-6 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg">
-          No user data to display
-        </div>
-      )}
-    </>
-  );
+    useEffect(() => {
+        if (!token) {
+            return;
+        }
+
+        let isCancelled = false;
+
+        const fetchUsers = async () => {
+            try {
+                const response = await API.get("/api/users/getusers", {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                if (!isCancelled && response.data.success === true) {
+                    setUserdata(response.data.data || []);
+                }
+            } catch (err) {
+                if (!isCancelled) {
+                    setError(err.response?.data?.message || "Failed to load users");
+                }
+            } finally {
+                if (!isCancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        fetchUsers();
+
+        return () => {
+            isCancelled = true;
+        };
+    }, [token]);
+
+    const handledelete = async (userID) => {
+        try {
+            const response = await API.delete(`/api/user/delete/${userID}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+            if (response.data.success === true) {
+                alert("User deleted");
+                setUserdata((prev) => prev.filter((user) => user._id !== userID));
+            }
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to delete user");
+        }
+    };
+
+    return (
+        <section className="admin-card">
+            <div className="admin-card-header">
+                <div>
+                    <h1 className="admin-title">User Details</h1>
+                    <p className="admin-subtitle">Registered user accounts stored in MongoDB.</p>
+                </div>
+                <span className="admin-badge">
+                    {userdata.length} {userdata.length === 1 ? "User" : "Users"}
+                </span>
+            </div>
+
+            {error && <div className="admin-alert-error">{error}</div>}
+
+            {loading ? (
+                <div className="admin-empty">Loading users...</div>
+            ) : userdata.length > 0 ? (
+                <div className="admin-table-wrap">
+                    <table className="admin-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {userdata.map((user, index) => (
+                                <tr key={user._id}>
+                                    <td>{index + 1}</td>
+                                    <td>
+                                        <span className="admin-id-pill">{user._id}</span>
+                                    </td>
+                                    <td>{user.name}</td>
+                                    <td>{user.email}</td>
+                                    <td>{user.age}</td>
+                                    <td>
+                                        <button
+                                            type="button"
+                                            onClick={() => handledelete(user._id)}
+                                            className="admin-delete-btn"
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : (
+                <div className="admin-empty">No user data to display.</div>
+            )}
+        </section>
+    );
 }
 
 export default Details;

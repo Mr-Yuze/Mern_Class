@@ -1,0 +1,118 @@
+.dashboard-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5e6d3 0%, #f2cdbb 50%, #e8b6a1 100%);
+    color: #5b4636;
+    padding: 2.5rem 1.5rem;
+}
+
+.dashboard-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.75rem;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 30px rgba(91, 70, 54, 0.08);
+}
+
+.dashboard-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle {
+    font-size: 0.925rem;
+    color: #7c6453;
+    margin: 0.25rem 0 0;
+}
+
+.dashboard-primary-btn {
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.95rem;
+    background: #5b4636;
+    color: #fffaf5;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.dashboard-primary-btn:hover {
+    background: #473629;
+    transform: translateY(-1px);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+@media (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.15rem;
+    padding: 1.65rem;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+    box-shadow: 0 14px 34px rgba(91, 70, 54, 0.09);
+}
+
+.dashboard-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #463427;
+}
+
+.dashboard-card-desc {
+    font-size: 0.92rem;
+    color: #6b5444;
+    margin: 0.4rem 0 0;
+    line-height: 1.5;
+}
+
+.dashboard-secondary-btn {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.58rem 1.15rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.5);
+    color: #5b4636;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.dashboard-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.78);
+    transform: translateY(-1px);
+}

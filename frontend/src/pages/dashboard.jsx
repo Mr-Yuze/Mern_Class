@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SakuraEffect from "../components/SakuraEffect";
+import "./dashboard.css";
 
 function Dashboard() {
     const location = useLocation();
@@ -8,23 +9,72 @@ function Dashboard() {
     const [val, setVal] = useState(0);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-[#F5E6D3] via-[#F2CDBB] to-[#E8B6A1] text-[#5B4636] px-4 py-10">
+        <div className="dashboard-page">
             <SakuraEffect />
-            <div className="max-w-4xl mx-auto space-y-6">
-                <header className="flex flex-wrap items-center justify-between gap-4 px-7 py-5 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg">
+            <div className="dashboard-container">
+                <header className="dashboard-header">
                     <div>
-                        <h1 className="text-3xl font-bold">Dashboard</h1>
-                        <p className="text-sm text-[#7C6453] mt-1">
-                            {userdata?.username ? `Welcome back, ${userdata.username}` : "Welcome to your workspace"}
+                        <h1 className="dashboard-title">Dashboard</h1>
+                        <p className="dashboard-subtitle">
+                            {userdata?.username
+                                ? `Welcome back, ${userdata.username}`
+                                : "Welcome to your workspace"}
                         </p>
                     </div>
-                    <Link
-                        to="/Task"
-                        className="px-5 py-2.5 rounded-2xl bg-[#5B4636] text-[#FFFAF5] font-semibold text-sm shadow hover:bg-[#473629] transition"
-                    >
+                    <Link to="/Task" className="dashboard-primary-btn">
                         Go to Tasks
                     </Link>
                 </header>
+
+                <div className="dashboard-grid">
+                    <section className="dashboard-card">
+                        <div>
+                            <h2 className="dashboard-card-title">My Tasks</h2>
+                            <p className="dashboard-card-desc">
+                                Create, update, filter by pending or completed status, and manage your daily tasks.
+                            </p>
+                        </div>
+                        <Link to="/Task" className="dashboard-primary-btn">
+                            Open Task Board
+                        </Link>
+                    </section>
+
+                    <section className="dashboard-card">
+                        <div>
+                            <h2 className="dashboard-card-title">Teams & Invitations</h2>
+                            <p className="dashboard-card-desc">
+                                Form teams, invite collaborators by email, and accept team invitations.
+                            </p>
+                        </div>
+                        <Link to="/Team" className="dashboard-primary-btn">
+                            Manage Teams
+                        </Link>
+                    </section>
+
+                    <section className="dashboard-card">
+                        <div>
+                            <h2 className="dashboard-card-title">Team Projects</h2>
+                            <p className="dashboard-card-desc">
+                                Create and track projects connected directly to your teams.
+                            </p>
+                        </div>
+                        <Link to="/Project" className="dashboard-primary-btn">
+                            Open Projects
+                        </Link>
+                    </section>
+
+                    <section className="dashboard-card">
+                        <div>
+                            <h2 className="dashboard-card-title">Account & Login</h2>
+                            <p className="dashboard-card-desc">
+                                Review your workspace or switch back to the login screen anytime.
+                            </p>
+                        </div>
+                        <Link to="/" className="dashboard-secondary-btn">
+                            Switch Account
+                        </Link>
+                    </section>
+                </div>
 
                 <div className="hidden p-7 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg items-center justify-between gap-4">
                     <div>
