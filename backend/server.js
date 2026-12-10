@@ -7,6 +7,7 @@ dotenv.config();
 
 const userRoutes = require("./routes/userRoutes");
 const authRoutes = require("./routes/authRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 const errorhandling = require("./middleware/errorhandlingmiddleware");
 const ratelimit = require("./middleware/ratelimitmiddleware");
 
@@ -51,6 +52,7 @@ app.use(async (req, res, next) => {
 
 app.use("/api/auth", ratelimit, authRoutes);
 app.use("/api/users", ratelimit, userRoutes);
+app.use("/api/tasks", ratelimit, taskRoutes);
 
 app.use(errorhandling);
 
