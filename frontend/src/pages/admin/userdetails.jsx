@@ -45,30 +45,33 @@ function Details() {
   };
   return (
     <>
-      {userdata.length>0 ? (
-        <div className="bg-amber-200 h-screen w-full">
-          <h1>Admin Dashboard</h1>
-          <table className="bg-white border-amber-500 m-5 border-2 w-[70%] ">
-            <thead className="border-b-2 bg-gray-200">
+      {userdata.length > 0 ? (
+        <div className="p-6 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg overflow-x-auto">
+          <h1 className="text-2xl font-bold mb-4">User Details</h1>
+          <table className="w-full bg-white/50 rounded-2xl overflow-hidden border border-white/60">
+            <thead className="border-b border-[#5B4636]/15 bg-white/50">
               <tr>
-                <th className="border-r-2 p-2">S.no</th>
-                <th className="border-r-2 p-2">user id</th>
-                <th className="border-r-2 p-2">name</th>
-                <th className="border-r-2 p-2">email</th>
-                <th className="border-r-2 p-2">age</th>
-                <th className=" p-2">Delete</th>
+                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">S.no</th>
+                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">user id</th>
+                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">name</th>
+                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">email</th>
+                <th className="border-r border-[#5B4636]/15 p-2.5 text-left">age</th>
+                <th className="p-2.5 text-left">Delete</th>
               </tr>
             </thead>
             <tbody>
               {userdata.map((user, index) => (
-                <tr key={user._id} className="border-b-2">
-                  <td className="border-r-2 pl-3 p-1">{index + 1}</td>
-                  <td className="border-r-2 pl-3 p-1">{user._id}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.name}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.email}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.age}</td>
-                  <td>
-                    <button onClick={() => handledelete(user._id)}>
+                <tr key={user._id} className="border-b border-[#5B4636]/10">
+                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{index + 1}</td>
+                  <td className="border-r border-[#5B4636]/10 pl-3 p-2 font-mono text-xs">{user._id}</td>
+                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.name}</td>
+                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.email}</td>
+                  <td className="border-r border-[#5B4636]/10 pl-3 p-2">{user.age}</td>
+                  <td className="p-2">
+                    <button
+                      onClick={() => handledelete(user._id)}
+                      className="px-3 py-1 rounded-xl bg-red-500/15 border border-red-500/30 text-red-900 font-semibold text-xs hover:bg-red-500/25 transition cursor-pointer"
+                    >
                       Delete
                     </button>
                   </td>
@@ -78,7 +81,9 @@ function Details() {
           </table>
         </div>
       ) : (
-        <div>No user data to display</div>
+        <div className="p-6 bg-white/25 backdrop-blur-xl border border-white/45 rounded-3xl shadow-lg">
+          No user data to display
+        </div>
       )}
     </>
   );

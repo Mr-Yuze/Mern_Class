@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import API from "../components/api";
+import SakuraEffect from "../components/SakuraEffect";
 import "./task.css";
 
 const INITIAL_FORM = {
@@ -11,13 +12,23 @@ const INITIAL_FORM = {
     dueDate: "",
 };
 
+const FILTER_OPTIONS = [
+    { key: "all", label: "All Tasks" },
+    { key: "pending", label: "Pending" },
+    { key: "in-progress", label: "In Progress" },
+    { key: "completed", label: "Completed" },
+];
+
 function Task() {
     const token = localStorage.getItem("token");
 
     const [tasks, setTasks] = useState([]);
     const [formData, setFormData] = useState(INITIAL_FORM);
+    const [editingId, setEditingId] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("all");
     const [loading, setLoading] = useState(Boolean(token));
     const [submitting, setSubmitting] = useState(false);
+    const [busyTaskId, setBusyTaskId] = useState(null);
     const [error, setError] = useState("");
     const [successMsg, setSuccessMsg] = useState("");
 
@@ -57,12 +68,23 @@ function Task() {
         };
     }, [token]);
 
+    const authHeaders = {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    };
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({
             ...prev,
             [name]: value,
         }));
+    };
+
+    const resetForm = () => {
+        setFormData(INITIAL_FORM);
+        setEditingId(null);
     };
 
     const handleSubmit = async (e) => {
@@ -82,24 +104,97 @@ function Task() {
                 description: formData.description.trim(),
                 priority: formData.priority,
                 status: formData.status,
-                ...(formData.dueDate ? { dueDate: formData.dueDate } : {}),
+                dueDate: formData.dueDate || null,
             };
 
-            const response = await API.post("/api/tasks", payload, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            });
+            if (editingId) {
+                const response = await API.patch(`/api/tasks/${editingId}`, payload, authHeaders);
+                if (response.data.success) {
+                    setTasks((prev) =>
+                        prev.map((item) => (item._id === editingId ? response.data.data : item))
+                    );
+                    resetForm();
+                    setSuccessMsg("Task updated successfully");
+                }
+            } else {
+                const createPayload = { ...payload };
+                if (!createPayload.dueDate) delete createPayload.dueDate;
 
-            if (response.data.success) {
-                setTasks((prev) => [response.data.data, ...prev]);
-                setFormData(INITIAL_FORM);
-                setSuccessMsg("Task added successfully");
+                const response = await API.post("/api/tasks", createPayload, authHeaders);
+                if (response.data.success) {
+                    setTasks((prev) => [response.data.data, ...prev]);
+                    resetForm();
+                    setSuccessMsg("Task added successfully");
+                }
             }
         } catch (err) {
-            setError(err.response?.data?.message || "Failed to add task");
+            setError(
+                err.response?.data?.message ||
+                    (editingId ? "Failed to update task" : "Failed to add task")
+            );
         } finally {
             setSubmitting(false);
+        }
+    };
+
+    const handleStartEdit = (task) => {
+        setError("");
+        setSuccessMsg("");
+        setEditingId(task._id);
+        setFormData({
+            title: task.title || "",
+            description: task.description || "",
+            priority: task.priority || "medium",
+            status: task.status || "pending",
+            dueDate: task.dueDate ? new Date(task.dueDate).toISOString().split("T")[0] : "",
+        });
+    };
+
+    const handleToggleStatus = async (task) => {
+        const nextStatus = task.status === "completed" ? "pending" : "completed";
+        try {
+            setBusyTaskId(task._id);
+            setError("");
+            setSuccessMsg("");
+
+            const response = await API.patch(
+                `/api/tasks/${task._id}`,
+                { status: nextStatus },
+                authHeaders
+            );
+
+            if (response.data.success) {
+                setTasks((prev) =>
+                    prev.map((item) => (item._id === task._id ? response.data.data : item))
+                );
+                setSuccessMsg(`Task marked as ${nextStatus}`);
+            }
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to update task status");
+        } finally {
+            setBusyTaskId(null);
+        }
+    };
+
+    const handleDelete = async (taskId) => {
+        try {
+            setBusyTaskId(taskId);
+            setError("");
+            setSuccessMsg("");
+
+            const response = await API.delete(`/api/tasks/${taskId}`, authHeaders);
+
+            if (response.data.success) {
+                setTasks((prev) => prev.filter((item) => item._id !== taskId));
+                if (editingId === taskId) {
+                    resetForm();
+                }
+                setSuccessMsg("Task deleted successfully");
+            }
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to delete task");
+        } finally {
+            setBusyTaskId(null);
         }
     };
 
@@ -108,13 +203,26 @@ function Task() {
         return new Date(dateString).toLocaleDateString();
     };
 
+    const counts = {
+        all: tasks.length,
+        pending: tasks.filter((t) => t.status === "pending").length,
+        "in-progress": tasks.filter((t) => t.status === "in-progress").length,
+        completed: tasks.filter((t) => t.status === "completed").length,
+    };
+
+    const filteredTasks =
+        activeFilter === "all"
+            ? tasks
+            : tasks.filter((task) => task.status === activeFilter);
+
     if (!token) {
         return (
             <div className="task-page">
+                <SakuraEffect />
                 <div className="task-container">
                     <div className="task-card task-empty">
                         <h1 className="task-title">Tasks</h1>
-                        <p className="task-subtitle">Please log in to add and view your tasks.</p>
+                        <p className="task-subtitle">Please log in to manage your tasks.</p>
                         <Link to="/" className="task-login-link">
                             Go to Login
                         </Link>
@@ -126,20 +234,25 @@ function Task() {
 
     return (
         <div className="task-page">
+            <SakuraEffect />
             <div className="task-container">
                 <header className="task-header">
                     <div>
                         <h1 className="task-title">My Tasks</h1>
-                        <p className="task-subtitle">Add new tasks and keep track of your work.</p>
+                        <p className="task-subtitle">Create, filter, update, and complete your tasks.</p>
                     </div>
-                    <span className="task-count-badge">
-                        {tasks.length} {tasks.length === 1 ? "Task" : "Tasks"}
-                    </span>
+                    <div className="task-header-stats">
+                        <span className="task-count-badge">All: {counts.all}</span>
+                        <span className="task-count-badge">Pending: {counts.pending}</span>
+                        <span className="task-count-badge">Completed: {counts.completed}</span>
+                    </div>
                 </header>
 
                 <div className="task-grid">
                     <section className="task-card">
-                        <h2 className="task-section-title">Add Task</h2>
+                        <h2 className="task-section-title">
+                            {editingId ? "Edit Task" : "Add Task"}
+                        </h2>
 
                         <form className="task-form" onSubmit={handleSubmit}>
                             {error && <div className="task-alert task-alert-error">{error}</div>}
@@ -226,49 +339,131 @@ function Task() {
                                 />
                             </div>
 
-                            <button type="submit" disabled={submitting} className="task-submit-btn">
-                                {submitting ? "Adding..." : "Add Task"}
-                            </button>
+                            <div className="task-form-actions">
+                                <button type="submit" disabled={submitting} className="task-submit-btn">
+                                    {submitting
+                                        ? editingId
+                                            ? "Saving..."
+                                            : "Adding..."
+                                        : editingId
+                                          ? "Save Changes"
+                                          : "Add Task"}
+                                </button>
+                                {editingId && (
+                                    <button
+                                        type="button"
+                                        onClick={resetForm}
+                                        disabled={submitting}
+                                        className="task-cancel-btn"
+                                    >
+                                        Cancel
+                                    </button>
+                                )}
+                            </div>
                         </form>
                     </section>
 
                     <section className="task-card">
-                        <h2 className="task-section-title">Task List</h2>
+                        <div className="task-list-header">
+                            <h2 className="task-section-title">Task List</h2>
+
+                            <div className="task-filter-tabs" role="tablist" aria-label="Task status filter">
+                                {FILTER_OPTIONS.map((option) => (
+                                    <button
+                                        key={option.key}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeFilter === option.key}
+                                        onClick={() => setActiveFilter(option.key)}
+                                        className={`task-filter-tab ${
+                                            activeFilter === option.key ? "active" : ""
+                                        }`}
+                                    >
+                                        {option.label} ({counts[option.key]})
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
 
                         {loading ? (
                             <div className="task-empty">Loading tasks...</div>
-                        ) : tasks.length === 0 ? (
-                            <div className="task-empty">No tasks yet. Add your first task using the form.</div>
+                        ) : filteredTasks.length === 0 ? (
+                            <div className="task-empty">
+                                {tasks.length === 0
+                                    ? "No tasks yet. Add your first task using the form."
+                                    : `No ${activeFilter} tasks found.`}
+                            </div>
                         ) : (
                             <div className="task-list">
-                                {tasks.map((task) => (
-                                    <article key={task._id} className="task-item">
-                                        <div className="task-item-top">
-                                            <h3 className="task-item-title">{task.title}</h3>
-                                            <div className="task-badges">
-                                                <span className={`task-badge priority-${task.priority}`}>
-                                                    {task.priority}
-                                                </span>
-                                                <span className="task-badge status-badge">
-                                                    {task.status}
-                                                </span>
+                                {filteredTasks.map((task) => {
+                                    const isBusy = busyTaskId === task._id;
+                                    const isCompleted = task.status === "completed";
+                                    const isEditing = editingId === task._id;
+
+                                    return (
+                                        <article
+                                            key={task._id}
+                                            className={`task-item ${
+                                                isCompleted ? "task-item-completed" : ""
+                                            } ${isEditing ? "task-item-editing" : ""}`}
+                                        >
+                                            <div className="task-item-top">
+                                                <h3 className="task-item-title">{task.title}</h3>
+                                                <div className="task-badges">
+                                                    <span className={`task-badge priority-${task.priority}`}>
+                                                        {task.priority}
+                                                    </span>
+                                                    <span className={`task-badge status-${task.status}`}>
+                                                        {task.status}
+                                                    </span>
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        {task.description && (
-                                            <p className="task-item-desc">{task.description}</p>
-                                        )}
+                                            {task.description && (
+                                                <p className="task-item-desc">{task.description}</p>
+                                            )}
 
-                                        <div className="task-item-meta">
-                                            {task.dueDate && (
-                                                <span>Due: {formatDate(task.dueDate)}</span>
-                                            )}
-                                            {task.createdAt && (
-                                                <span>Created: {formatDate(task.createdAt)}</span>
-                                            )}
-                                        </div>
-                                    </article>
-                                ))}
+                                            <div className="task-item-bottom">
+                                                <div className="task-item-meta">
+                                                    <span className="task-item-id">ID: {task._id}</span>
+                                                    {task.dueDate && (
+                                                        <span>Due: {formatDate(task.dueDate)}</span>
+                                                    )}
+                                                    {task.createdAt && (
+                                                        <span>Created: {formatDate(task.createdAt)}</span>
+                                                    )}
+                                                </div>
+
+                                                <div className="task-item-actions">
+                                                    <button
+                                                        type="button"
+                                                        disabled={isBusy}
+                                                        onClick={() => handleToggleStatus(task)}
+                                                        className="task-action-btn task-action-complete"
+                                                    >
+                                                        {isCompleted ? "Reopen" : "Complete"}
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isBusy}
+                                                        onClick={() => handleStartEdit(task)}
+                                                        className="task-action-btn"
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isBusy}
+                                                        onClick={() => handleDelete(task._id)}
+                                                        className="task-action-btn task-action-delete"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    );
+                                })}
                             </div>
                         )}
                     </section>
