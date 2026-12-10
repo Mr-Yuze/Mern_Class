@@ -164,18 +164,26 @@ const updateTeam = async (req, res, next) => {
             });
         }
 
-        const updatedTeam = await Team.findOneAndUpdate(
-            { _id: id, members: req.user.id },
-            updates,
-            { new: true, runValidators: true }
-        ).populate(TEAM_POPULATE);
+        const team = await Team.findById(id);
 
-        if (!updatedTeam) {
+        if (!team) {
             return res.status(404).json({
                 success: false,
-                message: "Team not found or access denied",
+                message: "Team not found",
             });
         }
+
+        if (!team.owner.equals(req.user.id)) {
+            return res.status(403).json({
+                success: false,
+                message: "Only the team owner can edit team details",
+            });
+        }
+
+        const updatedTeam = await Team.findByIdAndUpdate(id, updates, {
+            new: true,
+            runValidators: true,
+        }).populate(TEAM_POPULATE);
 
         return res.status(200).json({
             success: true,
@@ -252,12 +260,19 @@ const inviteToTeam = async (req, res, next) => {
             });
         }
 
-        const team = await Team.findOne({ _id: id, members: req.user.id });
+        const team = await Team.findById(id);
 
         if (!team) {
             return res.status(404).json({
                 success: false,
-                message: "Team not found or access denied",
+                message: "Team not found",
+            });
+        }
+
+        if (!team.owner.equals(req.user.id)) {
+            return res.status(403).json({
+                success: false,
+                message: "Only the team owner can invite members to this team",
             });
         }
 

@@ -418,10 +418,12 @@ function Team() {
                                                             ? "Member"
                                                             : "Members"}
                                                     </span>
-                                                    {isOwner && (
+                                                    {isOwner ? (
                                                         <span className="team-badge team-badge-owner">
                                                             Owner
                                                         </span>
+                                                    ) : (
+                                                        <span className="team-badge">Member</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -443,7 +445,7 @@ function Team() {
                                                 </div>
                                             </div>
 
-                                            {pendingInvites.length > 0 && (
+                                            {isOwner && pendingInvites.length > 0 && (
                                                 <div className="team-chips-section">
                                                     <span className="team-chips-label">Pending Invites</span>
                                                     <div className="team-chips">
@@ -456,31 +458,33 @@ function Team() {
                                                 </div>
                                             )}
 
-                                            <form
-                                                className="team-invite-inline"
-                                                onSubmit={(e) => handleInviteSubmit(e, team._id)}
-                                            >
-                                                <input
-                                                    type="email"
-                                                    placeholder="Invite teammate by email..."
-                                                    value={inviteEmails[team._id] || ""}
-                                                    onChange={(e) =>
-                                                        setInviteEmails((prev) => ({
-                                                            ...prev,
-                                                            [team._id]: e.target.value,
-                                                        }))
-                                                    }
-                                                    className="team-invite-input"
-                                                    required
-                                                />
-                                                <button
-                                                    type="submit"
-                                                    disabled={isBusy}
-                                                    className="team-invite-btn"
+                                            {isOwner && (
+                                                <form
+                                                    className="team-invite-inline"
+                                                    onSubmit={(e) => handleInviteSubmit(e, team._id)}
                                                 >
-                                                    {isBusy ? "Sending..." : "Send Invite"}
-                                                </button>
-                                            </form>
+                                                    <input
+                                                        type="email"
+                                                        placeholder="Invite teammate by email..."
+                                                        value={inviteEmails[team._id] || ""}
+                                                        onChange={(e) =>
+                                                            setInviteEmails((prev) => ({
+                                                                ...prev,
+                                                                [team._id]: e.target.value,
+                                                            }))
+                                                        }
+                                                        className="team-invite-input"
+                                                        required
+                                                    />
+                                                    <button
+                                                        type="submit"
+                                                        disabled={isBusy}
+                                                        className="team-invite-btn"
+                                                    >
+                                                        {isBusy ? "Sending..." : "Send Invite"}
+                                                    </button>
+                                                </form>
+                                            )}
 
                                             <div className="team-item-bottom">
                                                 <span className="team-id-pill">Team ID: {team._id}</span>
@@ -492,14 +496,16 @@ function Team() {
                                                     >
                                                         Projects
                                                     </Link>
-                                                    <button
-                                                        type="button"
-                                                        disabled={isBusy}
-                                                        onClick={() => handleStartEdit(team)}
-                                                        className="team-action-btn"
-                                                    >
-                                                        Edit
-                                                    </button>
+                                                    {isOwner && (
+                                                        <button
+                                                            type="button"
+                                                            disabled={isBusy}
+                                                            onClick={() => handleStartEdit(team)}
+                                                            className="team-action-btn"
+                                                        >
+                                                            Edit
+                                                        </button>
+                                                    )}
                                                     {isOwner && (
                                                         <button
                                                             type="button"
